@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra Business Card Builder</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">
+                <span class="dot"></span>
+                BUSINESS CARD BUILDER
+            </div>
+            <h1>Rapiin kartu identitas digitalmu.</h1>
+            <p>Isi data pada setiap tab, pilih tema, dan lihat hasil kartu digital Anda secara instan.</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- PREVIEW CARD SECTION -->
+            <div class="preview-section">
+                <div class="card-container" id="cardContainer">
+                    <div class="card" id="card">
+                        <!-- FRONT SIDE -->
+                        <div class="card-side card-front" id="cardFrontSide">
+                            <div class="card-header">
+                                <div class="avatar-preview" id="avatarPreview">NK</div>
+                                <span class="side-label">FRONT SIDE</span>
+                            </div>
+                            <div class="card-body">
+                                <p class="label">PERSONAL PROFILE</p>
+                                <h2 id="previewName">Nama Kamu</h2>
+                                <p id="previewRole" class="role">Web Developer</p>
+                            </div>
+                            <div class="glow"></div>
+                        </div>
+                        <!-- BACK SIDE -->
+                        <div class="card-side card-back">
+                            <div class="card-header">
+                                <div class="info-group">
+                                    <p class="label">DIGITAL ID INFO</p>
+                                    <p id="previewEmail" class="email">email@email.com</p>
+                                    <p id="previewJurusan" class="sub-text">Jurusan Anda</p>
+                                    
+                                    <div class="extra-data">
+                                        <div class="data-item">
+                                            <p class="tiny-label">STATUS</p>
+                                            <p id="previewStatus">Belum Pilih</p>
+                                        </div>
+                                        <div class="data-item">
+                                            <p class="tiny-label">TGL LAHIR</p>
+                                            <p id="previewDate">YYYY-MM-DD</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="side-label">BACK SIDE</span>
+                            </div>
+                            <div class="card-footer">
+                                <div class="hobi-section">
+                                    <p class="tiny-label">HOBBIES</p>
+                                    <p id="previewHobi" class="hobi-text">Tambahkan hobi di tab Hobi...</p>
+                                </div>
+                                <div class="qr-code">
+                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=60x60&data=DigitalID" alt="QR" id="qrImage">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="hint">Tip: klik kartu untuk membalik sisi (Flip)</p>
+            </div>
+
+            <!-- FORM SECTION -->
+            <div class="form-section">
+                <nav class="tabs">
+                    <button class="tab-btn active" data-tab="utama">UTAMA</button>
+                    <button class="tab-btn" data-tab="biodata">BIODATA</button>
+                    <button class="tab-btn" data-tab="tentang">TENTANG</button>
+                    <button class="tab-btn" data-tab="hobi">HOBI</button>
+                </nav>
+
+                <div class="tab-content active" id="utama">
+                    <h3>Halaman Utama</h3>
+                    <p class="sub">Identitas dasar dan tema kartu.</p>
+                    <div class="input-group">
+                        <input type="text" id="inputName" placeholder="Nama Lengkap">
+                        <div class="role-selector">
+                            <button class="role-btn active" data-role="Web Dev">Web Dev</button>
+                            <button class="role-btn" data-role="UI Designer">UI Designer</button>
+                        </div>
+                        <label class="label-heading">THEME COLOR</label>
+                        <div class="theme-selector">
+                            <div class="color-dot active" data-color="#0066FF" style="background:#0066FF"></div>
+                            <div class="color-dot" data-color="#FF3B30" style="background:#FF3B30"></div>
+                            <div class="color-dot" data-color="#34C759" style="background:#34C759"></div>
+                            <div class="color-dot" data-color="#AF52DE" style="background:#AF52DE"></div>
+                            <div class="color-dot" data-color="#FF9500" style="background:#FF9500"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="biodata">
+                    <h3>Halaman Biodata</h3>
+                    <p class="sub">Detail kontak dan informasi status.</p>
+                    <div class="input-group">
+                        <input type="email" id="inputEmail" placeholder="Email Address">
+                        <input type="text" id="inputJurusan" placeholder="Program Studi / Jurusan">
+                        
+                        <label class="label-heading">STATUS PEKERJAAN</label>
+                        <div class="select-wrapper">
+                            <select id="inputStatus">
+                                <option value="" disabled selected>Pilih Status</option>
+                                <option value="Mahasiswa">Mahasiswa</option>
+                                <option value="Freelancer">Freelancer</option>
+                                <option value="Karyawan">Karyawan</option>
+                                <option value="Entrepreneur">Entrepreneur</option>
+                            </select>
+                        </div>
+
+                        <label class="label-heading">TANGGAL LAHIR</label>
+                        <input type="date" id="inputDate">
+                    </div>
+                </div>
+
+                <div class="tab-content" id="tentang">
+                    <h3>Tentang Anda</h3>
+                    <p class="sub">Bio singkat diri anda.</p>
+                    <textarea id="inputAbout" placeholder="Tulis bio singkat di sini..."></textarea>
+                </div>
+
+                <div class="tab-content" id="hobi">
+                    <h3>Halaman Hobi</h3>
+                    <p class="sub">Apa yang Anda sukai.</p>
+                    <div class="input-group">
+                        <input type="text" id="inputHobi" placeholder="Contoh: Coding, Fotografi">
+                        <label class="label-heading">PHOTO PROFIL</label>
+                        <label class="upload-box">
+                            <i data-lucide="camera"></i>
+                            <span>Upload Foto</span>
+                            <input type="file" id="inputAvatar" accept="image/*" hidden>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+    </script>
+</body>
+</html>
